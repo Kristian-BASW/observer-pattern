@@ -2,6 +2,10 @@ package com.example;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        SubscriberA a = new SubscriberA();
+        SubscriberB b = new SubscriberB();
+
+        YouTubeChannel channel = new YouTubeChannel(a, b);
+        channel.uploadVideo("Observer Pattern in Java");
     }
 }
