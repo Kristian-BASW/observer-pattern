@@ -1,19 +1,22 @@
 package com.example;
 
-public class YouTubeChannel {
-    private SubscriberA subA;
-    private SubscriberB subB;
+import java.util.ArrayList;
+import java.util.List;
 
-    public YouTubeChannel(SubscriberA subA, SubscriberB subB) {
-        this.subA = subA;
-        this.subB = subB;
+public class YouTubeChannel {
+    private List<Observer> subscribers = new ArrayList<Observer>();
+
+    public void subscribe(Observer o){
+        subscribers.add(o);
     }
 
-    public void uploadVideo(String title) {
-        System.out.println("\nNew video uploaded: " + title + "\n");
+    public void unsubscribe(Observer o){
+        subscribers.remove(o);
+    }   
 
-        // Direct dependencies
-        subA.notifyNewVideo(title);
-        subB.notifyNewVideo(title);
+    public void uploadVideo(String title) {
+        for (Observer subscriber : subscribers) {
+            subscriber.update(title);
+        }
     }
 }
